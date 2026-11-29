@@ -64,6 +64,7 @@ section{display:grid;gap:20px;min-width:0}
 @media (max-width:760px){ .brand-mark{width:62px} .brand-name-img{width:min(430px,calc(100vw - 110px))} .brand-en-img{width:calc(min(430px,calc(100vw - 110px)) * .334)} }
 .hero h1{font-size:clamp(1.4rem,3.3vw,1.9rem);font-weight:700;margin-top:18px;color:var(--hero-ink)}
 .hero .lead{margin-top:10px;color:var(--hero-sub);max-width:34em}
+.hero .hero-quick{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:10px;background:rgba(255,255,255,.82);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1.7;max-width:34em}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;font-size:.84rem;font-weight:500;background:var(--sunk);color:var(--ink)}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
 .pill[data-status="open"]{background:var(--ok-soft)} .pill[data-status="open"]::before{background:var(--ok)}
