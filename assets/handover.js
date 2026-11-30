@@ -342,13 +342,34 @@
     return el('div', { class: 'ho-field' }, [el('label', { for: id, text: label }), sel]);
   }
   function digits(v){ return String(v || '').replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^0-9]/g, ''); }
+  /* 免許証を撮ると番号（と運転者2は住所）を欄に入れる。写真は読むだけで、送らず残さない */
+  var ocrMsg = { 1: '', 2: '' };
+  function scanBtn(who){
+    var nodes = [btn('免許証を撮って読み取る', 'ghost', function(){
+      if (busy || !window.CablueieLic) return;
+      pick(true, function(f){
+        busy = true; ocrMsg[who] = '読み取っています…（はじめは30秒ほどかかります）'; keepNav = false; steps[at]();
+        compress(f, 1800).then(function(p){ return window.CablueieLic.read(p.preview); }).then(function(r){
+          var got = [];
+          if (r.no){ if (who === 1) st.licNo = r.no; else st.lic2No = r.no; got.push('番号'); }
+          if (who === 2 && r.addr){ st.lic2Addr = r.addr; got.push('住所'); }
+          ocrMsg[who] = got.length ? got.join('と') + 'を入れました。まちがいがないか確かめてください。' : 'うまく読めませんでした。明るい所でもう一度撮るか、手で入れてください。';
+        }).catch(function(){ ocrMsg[who] = '読み取れませんでした。手で入れてください。'; })
+          .then(function(){ busy = false; steps[at](); });
+      });
+    })];
+    if (ocrMsg[who]) nodes.push(el('p', { class: 'ho-lead', role: 'status', text: ocrMsg[who] }));
+    return el('div', { class: 'ho-field' }, nodes);
+  }
   function stepLicense(){
-    var body = [lead('運転免許証の番号（表に書いてある12けたの数字）を入れてください。貸渡証に書くために使います。')];
+    var body = [lead('運転免許証の番号（表に書いてある12けたの数字）を入れてください。貸渡証に書くために使います。免許証を撮ると、番号が自動で入ります（写真は送らず、残しません）。')];
     var msg = el('p', { class: 'form-error', role: 'alert', hidden: '' });
+    body.push(scanBtn(1));
     body.push(licField('ho-lic', '免許証の番号（12けた）', st.licNo, function(v){ st.licNo = v; }));
     body.push(kindField('ho-kind', '免許の種類', st.licKind, function(v){ st.licKind = v; }));
     if (info.driver2){
-      body.push(lead('追加の運転者（' + info.driver2 + ' 様）の免許証の番号と住所も、わかれば入れてください。'));
+      body.push(lead('追加の運転者（' + info.driver2 + ' 様）の免許証の番号と住所も、わかれば入れてください。免許証を撮ると、番号と住所が自動で入ります。'));
+      body.push(scanBtn(2));
       body.push(licField('ho-lic2', info.driver2 + ' 様の免許証の番号', st.lic2No, function(v){ st.lic2No = v; }));
       body.push(kindField('ho-kind2', info.driver2 + ' 様の免許の種類', st.lic2Kind, function(v){ st.lic2Kind = v; }));
       body.push(textField('ho-addr2', info.driver2 + ' 様の住所（免許証に書いてある住所）', st.lic2Addr, function(v){ st.lic2Addr = v; }));
