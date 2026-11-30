@@ -157,8 +157,12 @@
     var place = el('div', { class: 'ho-box' }, [el('div', { text: '車の場所' }), el('strong', { text: info.spot || info.inPlace || '予約の確定のときにお知らせした場所' })]);
     if (info.parkAt) place.appendChild(el('div', { class: 'small muted', text: info.parkAt + ' に置きました' }));
     out.push(place);
-    if (info.route) out.push(el('div', { class: 'ho-btns' }, [el('a', { class: 'btn ghost', href: info.route, target: '_blank', rel: 'noopener', text: '車までの道案内（Googleマップ）' })]));
-    else if (info.map) out.push(el('div', { class: 'ho-btns' }, [el('a', { class: 'btn ghost', href: info.map, target: '_blank', rel: 'noopener', text: '地図で車の場所を見る' })]));
+    /* 道案内は近くで終わるので、ピンだけの地図も並べる（2026-11-30 社長：近くで勝手に終了しない？） */
+    var links = [];
+    if (info.route) links.push(el('a', { class: 'btn ghost', href: info.route, target: '_blank', rel: 'noopener', text: '車までの道案内（Googleマップ）' }));
+    if (info.map) links.push(el('a', { class: 'btn ghost', href: info.map, target: '_blank', rel: 'noopener', text: info.route ? '地図で車の位置を見る（ピン）' : '地図で車の場所を見る' }));
+    if (links.length) out.push(el('div', { class: 'ho-btns' }, links));
+    if (info.route && info.map) out.push(el('p', { class: 'small muted', text: '道案内は、車の近くで終わります。そこからは「地図で車の位置を見る」を開いて、自分の青い点を赤いピンに近づけてください。' }));
     if (!info.route && !info.map) out.push(el('p', { class: 'small muted', text: info.mode === 'early' ? '車を置いたあと、ここに置いた場所の写真と地図が出ます。' : '車が見つからないときは、下の連絡先にご連絡ください。' }));
     if (info.parkPhoto) out.push(photoFig(info.parkPhoto, '車を置いた場所のまわり', '車を置いた場所の写真'));
     if (info.car || info.plate) out.push(el('div', { class: 'ho-box' }, [
