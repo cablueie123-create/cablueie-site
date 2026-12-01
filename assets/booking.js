@@ -504,7 +504,7 @@
       var note=[];
       if (ds < first){ b.disabled=true; }
       if (ds === today){ b.classList.add('today'); note.push('今日'); }
-      var k=kindAt(ds); if (k){ b.classList.add(k); note.push(k==='booked'?'予約済み':'仮押さえ'); }
+      var k=kindAt(ds); if (k){ b.classList.add(k); note.push(k==='booked'?'予約済み':'仮予約'); }
       if (sv && ev && ds>sv && ds<ev) b.classList.add('in');
       if (ds===sv){ b.classList.add('start'); if (ev) b.classList.add('has-end'); note.push('借りる日'); }
       if (ds===ev){ b.classList.add('end'); note.push('返す日'); }
