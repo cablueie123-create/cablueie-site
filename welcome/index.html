@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ご利用案内 Rental Guide｜島ぐらしレンタカー</title>
+<meta name="description" content="島ぐらしレンタカーのご利用案内（日本語・English・繁體中文・한국어）。受け取り・返却、事故や故障のとき、守ってほしいこと、島の運転のヒント。">
+<link rel="canonical" href="https://cablueie-rentacar.com/welcome/">
+<meta name="theme-color" content="#0A7BA3">
+<link rel="icon" href="../favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1d24);--surf:light-dark(#F1F8FB,#132c36);--ink:light-dark(#11303B,#E6F2F6);--muted:light-dark(#46636D,#A9C3CC);--line:light-dark(#CFE3EA,#24414c);--sea:light-dark(#0A7BA3,#4CB6DC);--sea-ink:light-dark(#fff,#062a38);--red:#C62D1F;--red-soft:light-dark(#FDECEA,#3a1714);--red-ink:light-dark(#A3231A,#FF8C80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans TC","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.guide{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.langs{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.langs button{flex:1 1 0;font:inherit;font-size:15px;font-weight:700;min-height:44px;border-radius:22px;border:1.5px solid var(--sea);background:transparent;color:var(--sea);cursor:pointer;padding:0 6px;white-space:nowrap}
+.langs button[aria-pressed=true]{background:var(--sea);color:var(--sea-ink)}
+.langs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{position:relative;height:250px;overflow:hidden;border-radius:0 0 28px 28px}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .brand{position:absolute;left:18px;top:16px;color:#0E3442;font-weight:900;font-size:15px;text-decoration:none}
+.hero h1{position:absolute;left:18px;top:38px;margin:0;color:#0E3442;font-size:clamp(28px,7vw,40px);line-height:1.1;font-weight:900}
+.say{background:#fff;color:#11303B;border:2px solid #15201A;border-radius:18px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.5;position:relative;margin:0}
+.hero .say{position:absolute;left:18px;right:140px;bottom:22px}
+.hero .say::after{content:"";position:absolute;right:-12px;bottom:18px;border:8px solid transparent;border-left:12px solid #15201A}
+.hero .gk{position:absolute;right:10px;bottom:6px;width:124px;height:124px}
+section{padding-block:26px;border-bottom:1px solid var(--line)}
+h2{font-size:24px;line-height:1.25;margin:0 0 12px;font-weight:900}
+p{margin:0}
+.sos{background:var(--red);color:#fff;border-radius:22px;margin-top:18px;padding:18px;border:0}
+.sos h2{color:#fff;font-size:20px;margin-bottom:12px}
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calls a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:84px;background:#fff;color:var(--red);border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;line-height:1.3;text-align:center;padding:8px 4px}
+.calls a b{font-size:30px;line-height:1;font-weight:900}
+.calls a.us b{font-size:22px}
+.calls a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.two{display:grid;gap:12px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.step{background:var(--surf);border-radius:18px;padding:16px}
+.step h3{margin:0 0 6px;font-size:19px;color:var(--sea);font-weight:900}
+.acc h2,.brk h2{color:var(--red-ink)}
+ol.do{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+ol.do li{display:flex;gap:12px;align-items:center;background:var(--red-soft);border-radius:14px;padding:10px 14px;font-weight:700;font-size:17px}
+ol.do li span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
+.warn{border:2px solid var(--red);border-radius:14px;padding:12px 14px;font-weight:700}
+.gkline{display:flex;gap:10px;align-items:center;margin-top:16px}
+.gkline .gk{flex:none;width:84px;height:84px}
+.gkline .say{flex:1}
+.phr{margin-top:16px;background:var(--surf);border-radius:18px;padding:14px 16px}
+.phr h3{margin:0 0 8px;font-size:17px}
+.phr dl{margin:0;display:grid;gap:10px}
+.phr dt{font-size:24px;font-weight:900;line-height:1.3}
+.phr dd{margin:0;color:var(--muted);font-size:15px}
+ul.list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.list li{background:var(--surf);border-radius:14px;padding:12px 14px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.btns a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:16px;background:var(--sea);color:var(--sea-ink);font-weight:900;text-decoration:none;font-size:17px;text-align:center;padding:6px;line-height:1.3}
+.btns a small{font-size:13px;font-weight:700}
+.btns a.line{background:#06C755;color:#fff}
+.small{font-size:14px;color:var(--muted);margin-top:8px}
+.small a{color:inherit}
+footer{text-align:center;padding:20px 0 0;font-size:14px;color:var(--muted)}
+footer a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.hero .gk{animation:hop 2.4s ease-in-out 3}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<g id="gk-shape"><circle cx="38" cy="34" r="16"/><circle cx="82" cy="34" r="16"/><ellipse cx="60" cy="58" rx="44" ry="28"/><ellipse cx="60" cy="92" rx="30" ry="22"/><ellipse cx="40" cy="112" rx="13" ry="5"/><ellipse cx="80" cy="112" rx="13" ry="5"/></g>
+<symbol id="geko" viewBox="0 0 124 124">
+<g class="gk-wrench"><path d="M103 77 109 46" stroke="#15201A" stroke-width="9" stroke-linecap="round"/><path d="M103 77 109 46" stroke="#C3CDD2" stroke-width="4.5" stroke-linecap="round"/><path d="M102 40a8.5 8.5 0 1 0 15 1.5" fill="none" stroke="#15201A" stroke-width="9" stroke-linecap="round"/><path d="M102 40a8.5 8.5 0 1 0 15 1.5" fill="none" stroke="#C3CDD2" stroke-width="4.5" stroke-linecap="round"/></g>
+<use href="#gk-shape" fill="#15201A" stroke="#15201A" stroke-width="6"/>
+<use href="#gk-shape" fill="#7CC864"/>
+<ellipse cx="60" cy="98" rx="18" ry="12" fill="#D8F0C2"/>
+<circle cx="26" cy="60" r="5.5" fill="#FF8E7A" opacity=".65"/><circle cx="94" cy="60" r="5.5" fill="#FF8E7A" opacity=".65"/>
+<g class="gk-eyes"><circle cx="38" cy="34" r="10.5" fill="#fff" stroke="#15201A" stroke-width="2.5"/><circle cx="82" cy="34" r="10.5" fill="#fff" stroke="#15201A" stroke-width="2.5"/><circle cx="40" cy="36" r="5" fill="#15201A"/><circle cx="80" cy="36" r="5" fill="#15201A"/><circle cx="41.8" cy="34" r="1.6" fill="#fff"/><circle cx="81.8" cy="34" r="1.6" fill="#fff"/></g>
+<path d="M42 61q18 15 36 0" fill="none" stroke="#15201A" stroke-width="3" stroke-linecap="round"/>
+<path d="M30 82l-4 17 11 1 3-14z" fill="#FFC400" stroke="#15201A" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 99l1 3M32 99.5l.5 3M36 100l0 3" stroke="#15201A" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M24 75q36 17 72 0l-2 10q-34 16-68 0z" fill="#FFC400" stroke="#15201A" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M42 84q18 6 36 0" fill="none" stroke="#E0A800" stroke-width="1.5"/>
+<path d="M86 92 101 79" stroke="#15201A" stroke-width="9" stroke-linecap="round"/><path d="M86 92 101 79" stroke="#7CC864" stroke-width="4" stroke-linecap="round"/>
+<circle cx="103" cy="77" r="5.5" fill="#7CC864" stroke="#15201A" stroke-width="2.5"/>
+<path d="M33 92q-6 6-4 12" fill="none" stroke="#15201A" stroke-width="2.5" stroke-linecap="round"/>
+</symbol>
+</defs>
+</svg>
+<main class="guide">
+  <nav class="langs" aria-label="Language">
+    <button data-l="ja">日本語</button><button data-l="en">English</button><button data-l="zh">繁體中文</button><button data-l="ko">한국어</button>
+  </nav>
+  <header class="hero">
+    <svg class="scene" viewBox="0 0 600 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74C8F0"/><stop offset="1" stop-color="#E7F6FC"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18A7CB"/><stop offset="1" stop-color="#0B7FA8"/></linearGradient></defs>
+      <rect width="600" height="250" fill="url(#sky)"/>
+      <circle cx="520" cy="46" r="22" fill="#FFF4C7"/>
+      <path d="M150 170 Q230 96 320 128 Q380 84 470 118 Q540 140 600 132 V180 H150Z" fill="#7FB98A"/>
+      <path d="M240 176 Q320 120 410 150 Q480 128 600 156 V186 H240Z" fill="#3E9B5A"/>
+      <rect y="170" width="600" height="80" fill="url(#sea)"/>
+      <path d="M0 196 Q30 190 60 196 T120 196 T180 196 T240 196 T300 196 T360 196 T420 196 T480 196 T540 196 T600 196" fill="none" stroke="#45CCD4" stroke-width="3" opacity=".7"/>
+      <path d="M300 250 Q420 200 600 214 V250Z" fill="#F5E8CE"/>
+    </svg>
+    <a class="brand" href="../">島ぐらしレンタカー</a>
+    <h1 data-k="title"></h1>
+    <p class="say" data-k="hello"></p>
+    <svg class="gk" viewBox="0 0 124 124" aria-hidden="true"><use href="#geko"/></svg>
+  </header>
+
+  <section class="sos" aria-labelledby="sosh">
+    <h2 id="sosh" data-k="sos"></h2>
+    <div class="calls">
+      <a href="tel:110"><b>110</b><span data-k="police"></span></a>
+      <a href="tel:119"><b>119</b><span data-k="ambulance"></span></a>
+      <a class="us" href="#contact"><b>☎</b><span data-k="contactUs"></span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="step"><h3 data-k="pickupH"></h3><p data-k="pickup"></p></div>
+      <div class="step"><h3 data-k="returnH"></h3><p data-k="ret"></p></div>
+    </div>
+  </section>
+
+  <section class="acc" id="accident">
+    <h2 data-k="accH"></h2>
+    <ol class="do" id="accList"></ol>
+    <p class="warn" data-k="accNote"></p>
+    <div class="phr" id="phr"><h3 data-k="phraseH"></h3><dl id="phrList"></dl></div>
+    <div class="gkline"><svg class="gk" viewBox="0 0 124 124" aria-hidden="true"><use href="#geko"/></svg><p class="say" data-k="gekoSos"></p></div>
+  </section>
+
+  <section class="brk">
+    <h2 data-k="brkH"></h2>
+    <p data-k="brk"></p>
+  </section>
+
+  <section>
+    <h2 data-k="rulesH"></h2>
+    <ul class="list" id="rules"></ul>
+  </section>
+
+  <section>
+    <h2 data-k="tipsH"></h2>
+    <ul class="list" id="tips"></ul>
+  </section>
+
+  <section id="contact" style="border-bottom:0">
+    <h2 data-k="contactH"></h2>
+    <p data-k="lineLead"></p>
+    <div class="btns">
+      <a class="line" id="lineBtn" href="../" hidden><span data-k="lineBtn"></span></a>
+      <a id="telBtn" href="../" hidden><span>☎ <span data-k="phoneBtn"></span></span><small id="telNum"></small></a>
+    </div>
+    <p class="small" id="contactFail" hidden><a href="../">cablueie-rentacar.com</a></p>
+  </section>
+  <footer><a href="../">島ぐらしレンタカー</a> · Amami Oshima</footer>
+</main>
+<script src="../config.js"></script>
+<script>
+{
+const C = {"title":{"ja":"ご利用案内","en":"Rental Guide","zh":"租車使用指南","ko":"이용 안내"},"hello":{"ja":"ようこそ、奄美大島へ！ 困ったときは、この下を見てね。","en":"Welcome to Amami Oshima! If anything comes up, everything is below.","zh":"歡迎來到奄美大島！遇到問題時，請看下面的說明。","ko":"아마미오시마에 오신 걸 환영해요! 곤란할 때는 아래를 봐 주세요."},"sos":{"ja":"事故・けが・故障のとき","en":"Accident, injury or breakdown?","zh":"發生事故、受傷或故障時","ko":"사고·부상·고장이 났을 때"},"police":{"ja":"警察","en":"Police","zh":"警察","ko":"경찰"},"ambulance":{"ja":"救急・火事","en":"Ambulance / Fire","zh":"救護車・火災","ko":"구급·화재"},"contactUs":{"ja":"当社に連絡","en":"Contact us","zh":"聯絡本公司","ko":"저희에게 연락"},"pickupH":{"ja":"受け取り","en":"Pick-up","zh":"取車","ko":"차량 인수"},"pickup":{"ja":"前日に、メールでページが届きます。スマホで開いて、車の写真を撮り、サインをすれば受け取り完了。3分ほどで、スタッフと会わずに済みます。","en":"The day before, we email you a link. Open it on your phone, take photos of the car and sign — that’s it. It takes about 3 minutes, and you don’t need to meet our staff.","zh":"取車前一天，我們會用電子郵件寄給您一個連結。用手機打開，拍下車輛照片並簽名，就完成取車了。大約3分鐘，不需要和工作人員見面。","ko":"전날 이메일로 링크를 보내 드려요. 스마트폰으로 열어 차 사진을 찍고 서명하면 인수 완료. 3분 정도면 되고, 직원과 만나지 않아도 돼요."},"returnH":{"ja":"返却","en":"Return","zh":"還車","ko":"반납"},"ret":{"ja":"最終日に、受け取った場所（または相談して決めた場所）で、同じページから写真とサインで返します。燃料は、受け取ったときと同じ量まで入れてください。","en":"On your last day, return the car where you picked it up (or at the place we agreed on). Use the same page to take photos and sign. Please refuel to the same level as when you picked it up.","zh":"最後一天，請在取車地點（或事先約定的地點）還車，並在同一個頁面拍照、簽名。請把油加到與取車時相同的量。","ko":"마지막 날, 차를 받은 곳(또는 미리 정한 곳)에서 같은 페이지로 사진을 찍고 서명하면 반납 완료. 연료는 받았을 때와 같은 양으로 채워 주세요."},"accH":{"ja":"事故のとき","en":"If you have an accident","zh":"發生事故時","ko":"사고가 났을 때"},"acc":[{"ja":"すぐに車を止める","en":"Stop the car right away","zh":"立即停車","ko":"즉시 차를 세운다"},{"ja":"けが人を助ける（救急車は119）","en":"Help anyone who is injured (ambulance: 119)","zh":"救助傷者（救護車請撥119）","ko":"다친 사람을 돕는다(구급차는 119)"},{"ja":"警察（110）に連絡する","en":"Call the police (110)","zh":"撥打110報警","ko":"경찰(110)에 신고한다"},{"ja":"当社に連絡する","en":"Contact us","zh":"聯絡本公司","ko":"저희에게 연락한다"}],"accNote":{"ja":"小さな事故でも、警察と当社の両方への連絡が必要です。連絡しないと、保険などの補償が使えず、30,000円がかかります。","en":"Even after a minor accident, you must contact both the police and us. If you don’t, insurance will not cover the damage, and a 30,000 yen fee applies.","zh":"即使是小事故，也必須同時聯絡警察和本公司。若未聯絡，將無法獲得保險等理賠，並需支付30,000日圓。","ko":"작은 사고라도 경찰과 저희 모두에게 연락해야 해요. 연락하지 않으면 보험 등의 보상을 받을 수 없고, 30,000엔이 청구돼요."},"phraseH":{"ja":"電話で使える日本語","en":"Japanese to say on the phone","zh":"電話中可以說的日語","ko":"전화로 말할 수 있는 일본어"},"phrases":[{"jp":"事故です。","roma":"Jiko desu.","en":"There has been an accident.","zh":"發生事故了。","ko":"사고가 났어요."},{"jp":"けが人がいます。","roma":"Keganin ga imasu.","en":"Someone is injured.","zh":"有人受傷。","ko":"다친 사람이 있어요."},{"jp":"場所は ＿＿ です。","roma":"Basho wa ___ desu.","en":"The location is ___.","zh":"地點是＿＿。","ko":"장소는 ＿＿예요."}],"gekoSos":{"ja":"困ったら、まず止まって、すぐ連絡してね。","en":"In trouble? Stop first, then contact us right away.","zh":"遇到麻煩時，先停車，然後馬上聯絡我們。","ko":"곤란할 땐 먼저 차를 세우고, 바로 연락해 주세요."},"brkH":{"ja":"故障・いつもと違うとき","en":"Breakdown or something feels wrong","zh":"故障或感覺異常時","ko":"고장 또는 평소와 다를 때"},"brk":{"ja":"警告ランプ、変な音、パンクなど、いつもと違うと思ったら、安全な場所に止めて運転をやめ、当社に連絡してください。","en":"If you notice anything unusual — a warning light, a strange noise, a flat tire — pull over somewhere safe, stop driving, and contact us.","zh":"如果發現異常，例如警示燈亮起、有異音或爆胎，請停在安全的地方、停止駕駛，並聯絡本公司。","ko":"경고등, 이상한 소리, 펑크 등 평소와 다르다고 느끼면 안전한 곳에 세우고 운전을 멈춘 뒤 저희에게 연락해 주세요."},"rulesH":{"ja":"守ってほしいこと","en":"Rules","zh":"請遵守","ko":"꼭 지켜 주세요"},"rules":[{"ja":"車内は禁煙です（電子たばこ・加熱式たばこも）。吸った場合は、清掃代20,000円がかかります。","en":"No smoking in the car, including e-cigarettes and heated tobacco. A 20,000 yen cleaning fee applies if you smoke.","zh":"車內全面禁菸（包括電子菸和加熱菸）。如有吸菸，需支付清潔費20,000日圓。","ko":"차 안은 금연이에요(전자담배·가열식 담배 포함). 흡연 시 청소비 20,000엔이 청구돼요."},{"ja":"車は島の外へ持ち出せません（フェリーに載せられません）。","en":"The car must stay on Amami Oshima. It cannot be taken on a ferry.","zh":"車輛不得離開奄美大島，也不能開上渡輪。","ko":"차는 아마미오시마 밖으로 가지고 나갈 수 없어요(페리에 실을 수 없어요)."},{"ja":"運転できるのは、貸渡証に名前がある人だけです。","en":"Only the drivers named on the rental agreement may drive.","zh":"只有租車合約上登記的駕駛人可以開車。","ko":"임대 계약서에 이름이 있는 사람만 운전할 수 있어요."}],"tipsH":{"ja":"島の運転のヒント","en":"Driving tips for the island","zh":"島上開車小提醒","ko":"섬 운전 팁"},"tips":[{"ja":"夜は、アマミノクロウサギなどの野生動物が道に出てきます。スピードを落としてください。","en":"At night, wild animals such as the Amami rabbit come out onto the roads. Please slow down.","zh":"夜間會有奄美兔等野生動物出現在路上，請放慢車速。","ko":"밤에는 아마미검은토끼 같은 야생동물이 도로에 나와요. 속도를 줄여 주세요."},{"ja":"島の南部や山あいは、ガソリンスタンドが少なめ。早めに給油しましょう。","en":"Gas stations are few in the south of the island and in the mountains. Fill up early.","zh":"島的南部和山區加油站較少，請提早加油。","ko":"섬 남부와 산간 지역은 주유소가 적어요. 미리 주유해 두세요."},{"ja":"台風が近づいたら、海のそばや低い場所に車を停めないでください。","en":"When a typhoon is approaching, don’t park near the sea or in low-lying areas.","zh":"颱風接近時，請勿將車停在海邊或低窪處。","ko":"태풍이 다가오면 바닷가나 낮은 곳에 차를 세우지 마세요."}],"contactH":{"ja":"当社への連絡","en":"How to contact us","zh":"聯絡方式","ko":"연락처"},"lineLead":{"ja":"当社への連絡は、LINEか電話でお願いします。事故のときは、先に警察（110）へ連絡してください。","en":"Contact us on LINE or by phone. After an accident, call the police (110) first.","zh":"請透過LINE或電話聯絡本公司。發生事故時，請先撥打110報警。","ko":"저희에게는 LINE이나 전화로 연락해 주세요. 사고가 났을 때는 먼저 경찰(110)에 신고해 주세요."},"lineBtn":{"ja":"LINEで連絡する","en":"Message us on LINE","zh":"用LINE聯絡我們","ko":"LINE으로 연락하기"},"phoneBtn":{"ja":"電話する","en":"Call us","zh":"打電話給我們","ko":"전화하기"},"scan":{"ja":"スマホで読み取ると、ご利用案内が開きます","en":"Scan for the rental guide","zh":"掃描即可查看租車指南","ko":"스캔하면 이용 안내가 열려요"}};
+const HTML_LANG = { ja: "ja", en: "en", zh: "zh-Hant", ko: "ko" };
+const pick = () => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && C.title[q]) return q;
+  try { const s = localStorage.getItem("sg-lang"); if (C.title[s]) return s; } catch (e) {}
+  const n = (navigator.language || "en").toLowerCase();
+  if (n.startsWith("ja")) return "ja";
+  if (n.startsWith("ko")) return "ko";
+  if (n.startsWith("zh")) return "zh";
+  return "en";
+};
+let lang = pick();
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const fill = (id, items, make) => { document.getElementById(id).replaceChildren(...items.map(make)); };
+function render() {
+  document.documentElement.lang = HTML_LANG[lang];
+  document.querySelectorAll("[data-k]").forEach((n) => { const v = C[n.dataset.k]; if (v) n.textContent = v[lang]; });
+  document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+  fill("accList", C.acc, (x, i) => { const li = el("li"); li.append(el("span", String(i + 1)), el("b", x[lang])); return li; });
+  fill("rules", C.rules, (x) => el("li", x[lang]));
+  fill("tips", C.tips, (x) => el("li", x[lang]));
+  document.getElementById("phr").hidden = lang === "ja";
+  fill("phrList", C.phrases, (x) => { const d = el("div"); d.append(el("dt", x.jp), el("dd", x.roma + " — " + (x[lang] || x.en))); return d; });
+}
+document.querySelector(".langs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-l]"); if (!b) return;
+  lang = b.dataset.l; try { localStorage.setItem("sg-lang", lang); } catch (er) {}
+  render();
+});
+// 連絡先は、予約ページと同じサイトの設定（?api=public）の LINE と電話番号を使う
+function lineUrl(v) {
+  v = String(v || "").trim(); if (!v) return "";
+  if (/^https:\/\/(line\.me|lin\.ee|page\.line\.me)\//i.test(v)) return v;
+  return /^@/.test(v) ? "https://line.me/R/ti/p/" + encodeURIComponent(v) : "https://line.me/ti/p/~" + encodeURIComponent(v);
+}
+function showContact(d) {
+  const lu = lineUrl(d && d.line), ph = String((d && d.phone) || "").trim();
+  const lb = document.getElementById("lineBtn"), tb = document.getElementById("telBtn");
+  if (lu) { lb.href = lu; lb.hidden = false; }
+  if (ph) { tb.href = "tel:" + ph.replace(/[^\d+]/g, ""); document.getElementById("telNum").textContent = ph; tb.hidden = false; }
+  if (!lu && !ph) document.getElementById("contactFail").hidden = false;
+}
+render();
+const CFG = window.CABLUEIE_CONFIG || {};
+if (CFG.api) {
+  fetch(CFG.api + "?api=public").then((r) => r.json())
+    .then((res) => showContact(res && res.ok ? res.data : null))
+    .catch(() => showContact(null));
+} else showContact(null);
+}
+</script>
+</body>
+</html>
