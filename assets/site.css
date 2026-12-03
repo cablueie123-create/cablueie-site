@@ -399,6 +399,14 @@ footer.site-foot{background:#086a8c;margin-top:24px}
 body{line-break:strict;overflow-wrap:anywhere}
 h1,h2,h3,p,li,dt,dd,summary,th,td,label,.btn{word-break:auto-phrase}
 p,li,dd{text-wrap:pretty}
+/* 2026-12-03 社長「この2列を1列に」：上の2行に入っていない所（タイルの文字・フッターなど）も、最後の1〜3文字だけ次の行に落ちないように */
+body{word-break:auto-phrase;text-wrap:pretty}
+/* スマホでは、折りたたみの中の料金表を「項目 → 金額」の1列に（長い金額で項目の列が3〜4文字幅につぶれていた） */
+@media (max-width:560px){
+  .fold-body .fee-table th,.fold-body .fee-table td{display:block}
+  .fold-body .fee-table th{border-bottom:0;padding-bottom:2px}
+  .fold-body .fee-table td.amt{padding-top:2px}
+}
 .nb{display:inline-block}
 .h1-note{display:block;font-family:var(--font-body);font-size:.6em;font-weight:700;color:var(--muted);margin-top:6px}
 
