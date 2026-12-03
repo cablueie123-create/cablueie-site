@@ -12,7 +12,7 @@
     .then(function(res){
       if (!res || !res.ok) return;
       var d = res.data || {};
-      document.querySelectorAll('[data-license]').forEach(function(el){ el.textContent = d.license || '申請中'; });
+      document.querySelectorAll('[data-license]').forEach(function(el){ el.textContent = d.license || '九運鹿分第969号'; });
       var parts = [];
       if (d.line) parts.push((/^https:\/\//.test(d.line) ? 'LINE：' : 'LINE ID：') + d.line);
       if (d.email) parts.push('メール：' + d.email);

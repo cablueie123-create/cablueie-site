@@ -13,7 +13,7 @@
               nocDay: Number(B.nocDay) || 500 },
     short: { min: Number(B.shortMin) || 7, within: Number(B.shortWithin) || 30 },
     contact: { line: B.line || '', phone: B.phone || '', email: B.email || '' },
-    license: B.license || '申請中',
+    license: B.license || '九運鹿分第969号',
     handover: B.handover || '奄美市名瀬有屋町',
     bookings: Array.isArray(B.blocks) ? B.blocks : [],
     today: B.today || null,
@@ -138,9 +138,9 @@
     return '料金は前払いです。お支払いページのメールが届いてから、7日以内にお支払いください。';
   }
   function renderFooter(){
-    setText('foot-license', state.license || '申請中');
+    setText('foot-license', state.license || '九運鹿分第969号');
     setText('foot-handover', state.handover || '奄美市名瀬有屋町');
-    document.querySelectorAll('[data-license]').forEach(function(el){ el.textContent = state.license || '申請中'; });
+    document.querySelectorAll('[data-license]').forEach(function(el){ el.textContent = state.license || '九運鹿分第969号'; });
   }
   function lineUrl(id){
     id = String(id || '').trim();
