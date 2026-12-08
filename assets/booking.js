@@ -270,6 +270,8 @@
       else {
         var run=0; while(run<400 && !kindAt(ymd(addDays(nf,run)))) run++;
         head.textContent='最短 '+jpw(nf)+' から '+run+'日間 空いています'+(run>=state.short.min && shortOpen(nf) ? '（短期で借りられます）' : '')+'。';
+        /* 次に1ヶ月以上借りられる日も出す（2026-12-08 社長「予約表を見ながら書き直して」） */
+        for (var k=run; k<400; k++){ var d1=addDays(nf,k); if(!kindAt(ymd(d1)) && !overlaps(ymd(d1), ymd(periodEnd(d1,1))).length){ head.textContent+='1ヶ月以上なら '+jpw(d1)+' から借りられます。'; break; } }
       }
     }
     $('avail-updated').textContent = state.updatedAt ? ('（'+jp(parse(state.updatedAt))+' 時点）') : '';
