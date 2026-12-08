@@ -14,7 +14,38 @@
     { label: 'メーター', title: 'メーターと燃料の目もりを撮ってください', img: '', hint: 'エンジンをかけてから、走った距離（km）と燃料の目もりが読めるように撮ります。' }
   ];
   var FUELS = ['空', '1/4', '1/2', '3/4', '満'];
+  /* 困ったとき（2026-12-08 社長「どういったトラブルでもすぐに対応できる仕組みを」）：手順を見て、ボタン一つで当方に知らせる */
+  var TROUBLES = [
+    { k: 'acc', label: '事故', ph: '例：駐車場で、後ろを柱にこすった。けが人はいない', todo: [
+      'けが人がいるときは、すぐに救急（119）に電話してください。',
+      '後ろから来る車に気をつけて、安全な場所に車を止め、ハザードランプをつけてください。',
+      '小さな事故でも、必ず警察（110）に届けてください。届けがないと、保険や免責補償が使えないことがあります。',
+      '相手がいるときは、名前・電話番号・車のナンバー・保険会社を聞いてください。その場でお金の約束（示談）はしないでください。',
+      '車とまわりの写真を撮ってください。',
+      '下のボタンで、当方に知らせてください。'] },
+    { k: 'car', label: '故障・警告灯・エンジンがかからない', ph: '例：赤いランプがついて、変な音がする', todo: [
+      '安全な場所に車を止めて、ハザードランプをつけてください。',
+      '赤い警告灯がついたときや、煙・こげたにおい・大きな音がするときは、走らずにエンジンを止めてください。',
+      'エンジンがかからないときは、シフトが「P」になっているか、ブレーキを踏んでいるかを確かめてください。',
+      'ご自身で修理や業者の手配をする前に、下のボタンで当方に知らせてください。'] },
+    { k: 'tire', label: 'パンク', ph: '例：左の前のタイヤがつぶれている', todo: [
+      '安全な場所に車を止めて、ハザードランプをつけてください。',
+      'パンクしたまま走ると、タイヤやホイールが傷みます。できるだけ走らないでください。',
+      '車にはパンク修理キットがあります。使い方がわからないときや、タイヤが大きく破れているときは、無理をしないでください。',
+      '下のボタンで、当方に知らせてください。'] },
+    { k: 'key', label: '鍵（なくした・閉じ込めた・置き場所にない）', ph: '例：車の中に鍵を置いたまま、ドアが閉まった', todo: [
+      '鍵をなくしたときは、最後に使った場所と車のまわりを、もう一度探してください。',
+      '車の中に鍵を閉じ込めたときや、受け取りのときに鍵が置き場所にないときも、知らせてください。',
+      'ご自身で鍵の業者を呼ぶ前に、下のボタンで当方に知らせてください。'] },
+    { k: 'find', label: '車が見つからない', pickup: true, ph: '例：駐車場の出口のあたりにいます', todo: [
+      'もとの画面の「車の場所」の地図・写真・ナンバーで、もう一度確かめてください。',
+      '見つからないときは、「今いる場所を付ける」を押して、当方に知らせてください。'] },
+    { k: 'other', label: 'そのほか', ph: '何があったかを書いてください', todo: [
+      '危ないときは、まず安全な場所に移ってください。',
+      '何があったかを下に書いて、当方に知らせてください。'] }
+  ];
   var info = null, steps = [], at = 0, busy = false, sent = false;
+  var back = null, hideSos = false; /* 困ったときから戻る先の画面／「困ったとき」の案内を出さない画面 */
   var keepNav = false; /* 写真を撮って同じ画面を描き直すときは、一番上に戻さず「次へ」のボタンが見える位置にする */
   var st = { shots: [], extra: [], damage: null, marks: [], km: '', fuel: '', acc: null, accText: '', parkLL: null, parkPhoto: null, licNo: '', licKind: '', lic2No: '', lic2Kind: '', lic2Addr: '', agree: false, keyBack: false, sig: null };
 
@@ -119,7 +150,9 @@
     if (info.line) parts.push(el('a', { href: info.line, target: '_blank', rel: 'noopener', text: 'LINE' }), 'で車の写真を送ってください。');
     else parts.push('ご連絡ください。');
     if (info.phone) parts.push('電話：' + info.phone);
-    return el('p', { class: 'ho-help' }, parts);
+    var p = el('p', { class: 'ho-help' }, parts);
+    if (hideSos || (info.mode !== 'pickup' && info.mode !== 'return')) return p;
+    return el('div', { class: 'ho-btns' }, [el('button', { type: 'button', class: 'ho-back', text: '事故・故障・鍵など、困ったときはこちら', onclick: troubleStart }), p]);
   }
   function frame(title, body, nav){
     var total = steps.length, n = at + 1;
@@ -596,6 +629,101 @@
         msg.textContent = clean(e) + ' 撮った写真は残っているので、もう一度押してください。'; msg.hidden = false;
       });
   }
+  /* ---------- 借りているあいだ（返す日より前）：困ったときと、返却の手続きを選ぶ ---------- */
+  function todayYmd(){ var t = new Date(); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+  function stepRenting(){
+    steps = [stepRenting]; at = 0; hideSos = true;
+    var body = [lead(info.name + ' 様、ご利用ありがとうございます。今は、車をお貸ししている期間です。')];
+    body.push(el('div', { class: 'ho-box' }, [el('div', { text: '返す日' }), el('strong', { text: jp(info.end) }), el('div', { class: 'small muted', text: '返す場所：' + (info.outPlace || '予約のときに決めた場所') })]));
+    body.push(lead('事故・故障・パンク・鍵のことなど、困ったときは「困ったとき」を押してください。することの手順が出て、そのまま当方に知らせられます。'));
+    frame('借りているあいだ', body, el('div', { class: 'ho-btns' }, [
+      btn('困ったとき（事故・故障・鍵など）', 'big', troubleStart),
+      btn('車を返す（返却の手続き）', 'ghost', returnFlow)
+    ]));
+  }
+  function returnFlow(){
+    hideSos = false; back = null;
+    steps = [stepWhere];
+    SHOTS.forEach(function(s, i){ steps.push(stepShot(i)); });
+    steps.push(stepMeter, stepDamage, stepAccident, stepSign);
+    go(0);
+  }
+  /* ---------- 困ったとき ---------- */
+  function callLink(){ return info.phone ? el('a', { class: 'btn ghost', href: 'tel:' + String(info.phone).replace(/[^0-9+]/g, ''), text: '電話する（' + info.phone + '）' }) : null; }
+  /* sent：知らせたあとの画面では「下のボタンで知らせて」の行を出さない */
+  function todoList(t, sent){ return el('ol', { class: 'ho-list' }, t.todo.filter(function(s){ return !sent || !/^(下のボタンで|何があったかを下に|見つからないときは)/.test(s); }).map(function(s){ return el('li', { text: s }); })); }
+  function troubleStart(){
+    if (!back) back = { steps: steps, at: at };
+    hideSos = true; stepTroubleKind();
+  }
+  function troubleBack(){
+    var b = back; back = null; hideSos = false;
+    if (b){ steps = b.steps; at = b.at; steps[at](); }
+  }
+  function stepTroubleKind(){
+    steps = [stepTroubleKind]; at = 0;
+    var list = TROUBLES.filter(function(t){ return !t.pickup || info.mode === 'pickup'; });
+    var body = [lead('どうしましたか？ あてはまるものを押してください。することの手順が出て、そのまま当方に知らせられます。')];
+    body.push(el('div', { class: 'ho-btns' }, list.map(function(t){ return btn(t.label, 'ghost', function(){ st.tk = t; stepTroubleDo(); }); })));
+    frame('困ったとき', body, el('div', { class: 'ho-btns' }, [callLink(), el('button', { type: 'button', class: 'ho-back', text: '← もとの画面にもどる', onclick: troubleBack })]));
+  }
+  function stepTroubleDo(){
+    steps = [stepTroubleDo]; at = 0;
+    var t = st.tk, body = [todoList(t)];
+    var locMsg = el('p', { class: 'small', 'aria-live': 'polite' });
+    var locBtn = btn('今いる場所を付ける', 'ghost', function(){
+      if (!navigator.geolocation){ locMsg.textContent = 'このスマホでは場所を使えません。場所は書いて知らせてください。'; return; }
+      locBtn.disabled = true; locMsg.textContent = '場所を調べています…（10秒ほど）';
+      navigator.geolocation.getCurrentPosition(function(p){
+        locBtn.disabled = false;
+        st.tLL = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0) };
+        locBtn.textContent = '場所を付け直す';
+        locMsg.textContent = '今いる場所を付けました（ずれは約' + st.tLL.acc + 'm）。';
+      }, function(e){
+        locBtn.disabled = false;
+        locMsg.textContent = e && e.code === 1 ? '場所を使うことが許可されていません。場所は書いて知らせてください。' : '場所を調べられませんでした。場所は書いて知らせてください。';
+      }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+    });
+    if (st.tLL){ locBtn.textContent = '場所を付け直す'; locMsg.textContent = '今いる場所を付けています（ずれは約' + st.tLL.acc + 'm）。'; }
+    var ta = el('textarea', { id: 'ho-tr-note', rows: '3', maxlength: '500', placeholder: t.ph });
+    ta.value = st.tNote || ''; ta.addEventListener('input', function(){ st.tNote = ta.value; });
+    var tel = el('input', { id: 'ho-tr-tel', type: 'tel', inputmode: 'tel', autocomplete: 'tel', maxlength: '20', placeholder: '例：090-1234-5678' });
+    tel.value = st.tTel || ''; tel.addEventListener('input', function(){ st.tTel = tel.value; });
+    var msg = el('p', { class: 'form-error', role: 'alert', hidden: '' });
+    var send = btn('当方に知らせる', 'big', function(){ submitTrouble(msg, send); });
+    body.push(el('h3', { text: '当方に知らせる' }),
+      el('div', { class: 'ho-field' }, [el('label', { for: 'ho-tr-note', text: '何があったか（ひとこと）' }), ta]),
+      el('div', { class: 'ho-field' }, [el('label', { for: 'ho-tr-tel', text: '折り返しの電話番号' }), tel]),
+      el('div', { class: 'ho-field' }, [el('div', { class: 'ho-btns' }, [locBtn]), locMsg]),
+      msg);
+    frame(t.label, body, el('div', { class: 'ho-btns' }, [send, callLink(), el('button', { type: 'button', class: 'ho-back', text: '← ほかのことを選ぶ', onclick: stepTroubleKind })]));
+  }
+  function submitTrouble(msg, send){
+    if (busy) return;
+    busy = true; msg.hidden = true;
+    var label = send.textContent;
+    send.disabled = true; send.textContent = '送信しています…';
+    var data = { r: ids.r, k: ids.k, kind: st.tk.k, note: String(st.tNote || '').trim(), tel: String(st.tTel || '').trim(),
+      lat: st.tLL ? st.tLL.lat : '', lng: st.tLL ? st.tLL.lng : '', acc: st.tLL ? st.tLL.acc : '' };
+    fetch(CFG.api, { method: 'POST', body: JSON.stringify({ action: 'trouble', data: data }) })
+      .then(function(resp){ return resp.json(); })
+      .then(function(res){
+        if (!res || !res.ok) throw new Error((res && res.error) || FAIL);
+        busy = false; st.tNote = '';
+        var when = res.data && res.data.at, t = st.tk;
+        steps = [function(){}]; at = 0;
+        frame('当方に知らせました', [
+          lead('「' + t.label + '」のご連絡を受け付けました。内容を確かめて、折り返しご連絡します。'),
+          el('div', { class: 'ho-box' }, [el('strong', { text: '急ぎのときや、身の危険があるときは、お電話もしてください。' })]),
+          todoList(t, true),
+          when ? el('p', { class: 'small muted', text: '受付：' + when }) : null
+        ], el('div', { class: 'ho-btns' }, [callLink(), el('button', { type: 'button', class: 'ho-back', text: '← もとの画面にもどる', onclick: troubleBack })]));
+      })
+      .catch(function(e){
+        busy = false; send.textContent = label; send.disabled = false;
+        msg.textContent = clean(e) + ' 急ぎのときは、お電話でご連絡ください。'; msg.hidden = false;
+      });
+  }
   function stepInfo(title, text){
     steps = [function(){ stepInfo(title, text); }]; at = 0;
     var body = [lead(text)];
@@ -612,12 +740,8 @@
     if (d.mode === 'done') return stepInfo('手続きは終わっています', '返却の手続きまで終わっています（受付：' + (d.returnedAt || '') + '）。ご利用ありがとうございました。');
     if (d.mode !== 'pickup' && d.mode !== 'return') return stepInfo('今は手続きできません', 'このご予約では、今は受け取り・返却の手続きができません。ご不明な点は、お問い合わせください。');
     /* 受け取り：まわりは見るだけ（車を置いたときの写真は当方で撮る）→ 気になるキズだけ撮る → メーター。返却：まわり4枚とメーター */
-    if (d.mode === 'pickup') steps = [stepWhere, stepKey, stepDamage, stepShot(4), stepMeter, stepLicense, stepSign];
-    else {
-      steps = [stepWhere];
-      SHOTS.forEach(function(s, i){ steps.push(stepShot(i)); });
-      steps.push(stepMeter, stepDamage, stepAccident, stepSign);
-    }
+    if (d.mode === 'return') return d.end && todayYmd() < d.end ? stepRenting() : returnFlow();
+    steps = [stepWhere, stepKey, stepDamage, stepShot(4), stepMeter, stepLicense, stepSign];
     go(0);
   }
   window.addEventListener('beforeunload', function(ev){ if (!sent && st.shots.length){ ev.preventDefault(); ev.returnValue = ''; } });
