@@ -125,7 +125,10 @@
       if (v.endReq.ok){
         var e = $('e-at');
         e.min = v.endReq.min; e.max = addDay(v.end, -1); e.value = v.endReq.min;
-        text('e-hint', jp(e.min) + '（お申し出から14日後）から ' + jp(e.max) + ' までの日付を選べます。');
+        text('e-lead', v.endReq.acc
+          ? '事故で車が使えなくなったため、' + jp(v.endReq.min) + 'を解約日にできます。このときの途中解約は、解約手数料がかかりません。料金は、実際に使った期間で計算し直します。'
+          : '解約日（車を返す日）は、お申し出から14日後以降になります。料金は、実際に使った期間で計算し直します。');
+        text('e-hint', jp(e.min) + (v.endReq.acc ? '（車が使えなくなった日）' : '（お申し出から14日後）') + 'から ' + jp(e.max) + ' までの日付を選べます。');
         $('e-agree').checked = false;
       }
     }
@@ -236,7 +239,7 @@
       return api({ api: 'quote', type: 'end', at: at }).then(function(d){
         quote.e = d;
         text('e-date', jp(d.date)); text('e-full', yen(d.full)); text('e-used', yen(d.used));
-        text('e-fee', yen(d.fee) + '（差額の30%。上限は1ヶ月分）');
+        text('e-fee', d.acc ? '0円（事故で車が使えなくなったための解約なので、かかりません）' : yen(d.fee) + '（差額の30%。上限は1ヶ月分）');
         show('e-deduct-row', d.deduct > 0); text('e-deduct', yen(d.deduct));
         text('e-refund', yen(d.total));
         text('e-text', refundNote(d, d.total > 0) + '返却の日時と場所は、あらためてご連絡します。');
